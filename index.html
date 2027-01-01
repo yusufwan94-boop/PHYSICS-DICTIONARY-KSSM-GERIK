@@ -2,46 +2,100 @@
 <title>Kamus Fizik Interaktif</title>
 <meta name="claude:search" content="Interactive SPM Form 4 and 5 physics dictionary in Bahasa Melayu with audio, 3D simulations, explanations and quiz games: crossword, picture quiz and a scrabble battle against a computer opponent.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
 <style>
-/* Layout: three tabs; dictionary and explanations = index + sheet with a shared 3D stage; quiz = one game at a time */
-:root{--bg:#f3f6f8;--card:#fff;--fg:#14232e;--mut:#556875;--line:#d3dee5;--accent:#0b6e8f;--on:#fff;--good:#1d7a4c;--bad:#b3372f;--stage:#e8f0f4;--hl:#fff2c2}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e171e;--card:#16232c;--fg:#e4eef3;--mut:#9ab0bd;--line:#2a3d49;--accent:#5cc6e4;--on:#06222d;--good:#5fd39b;--bad:#ff8a80;--stage:#1d2e3a;--hl:#4a4222;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e171e;--card:#16232c;--fg:#e4eef3;--mut:#9ab0bd;--line:#2a3d49;--accent:#5cc6e4;--on:#06222d;--good:#5fd39b;--bad:#ff8a80;--stage:#1d2e3a;--hl:#4a4222;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:15px/1.6 Inter,system-ui,sans-serif}
+/* Layout: homepage + three tabs; dictionary and explanations = index + sheet with a shared 3D stage; quiz = one game at a time */
+:root{
+  --bg:#f0f7ff;--card:#ffffff;--fg:#172554;--mut:#475569;--line:#cbd5e1;
+  --accent:#ff6b35;--on:#ffffff;--good:#10b981;--bad:#ef4444;--stage:#e0f2fe;--hl:#fef08a;
+  --c1:#0ea5e9;--c2:#8b5cf6;--c3:#f59e0b;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f172a;--card:#1e293b;--fg:#f1f5f9;--mut:#94a3b8;--line:#334155;
+  --accent:#ff8a5b;--on:#0f172a;--good:#34d399;--bad:#f87171;--stage:#1e3a5f;--hl:#713f12;
+  --c1:#38bdf8;--c2:#a78bfa;--c3:#fbbf24;color-scheme:dark
+}}
+:root[data-theme="dark"]{
+  --bg:#0f172a;--card:#1e293b;--fg:#f1f5f9;--mut:#94a3b8;--line:#334155;
+  --accent:#ff8a5b;--on:#0f172a;--good:#34d399;--bad:#f87171;--stage:#1e3a5f;--hl:#713f12;
+  --c1:#38bdf8;--c2:#a78bfa;--c3:#fbbf24;color-scheme:dark
+}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;font-weight:600}
 main{max-width:1040px;margin:auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 [hidden]{display:none!important}
-h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;text-wrap:balance;margin:0 0 8px}h1{font-size:28px}h2{font-size:22px}h3{font-size:17px}
-button,select,input{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px}
-button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+h1,h2,h3{font-family:"Fredoka",system-ui,sans-serif;font-weight:700;text-wrap:balance;margin:0 0 8px}
+h1{font-size:34px;color:var(--accent)}h2{font-size:24px}h3{font-size:19px}
+button,select,input{font:inherit;font-weight:700;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 14px}
+button{cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:disabled{opacity:.5;cursor:default}
 button[aria-pressed="true"],button.go{background:var(--accent);color:var(--on);border-color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+
+/* Homepage 3-section grid */
+.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.home-card{
+  display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;
+  padding:28px 22px;border-radius:18px;border:3px solid transparent;color:#fff;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);font-family:"Fredoka",system-ui,sans-serif;
+}
+.home-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.14)}
+.home-card .icon{font-size:40px;line-height:1}
+.home-card .title{font-size:24px;font-weight:700}
+.home-card .desc{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:14px;font-weight:600;opacity:.92}
+.home-card.kamus{background:linear-gradient(135deg,#0ea5e9,#0284c7)}
+.home-card.penerangan{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.home-card.gamifikasi{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+
 .wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
 .list{max-height:640px;overflow:auto;display:flex;flex-direction:column;gap:4px;margin-top:8px}
 .list button{text-align:left;flex:none}
 aside input,aside select{width:100%;box-sizing:border-box;margin-bottom:6px}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
-.stage{position:relative;background:var(--stage);border-radius:8px;overflow:hidden;aspect-ratio:16/10;max-width:100%;margin:10px 0;touch-action:pan-y}
+.sheet{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.stage{position:relative;background:var(--stage);border-radius:12px;overflow:hidden;aspect-ratio:16/10;max-width:100%;margin:10px 0;touch-action:pan-y}
 .stage canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
-.mut{color:var(--mut);font-size:13px}.def{font-size:18px}
+.mut{color:var(--mut);font-size:14px;font-weight:600}.def{font-size:18px;font-weight:600}
 li{margin:4px 0;padding:2px 6px;border-radius:4px}li.on{background:var(--hl)}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
-.cw{display:grid;gap:2px;width:max-content}.cw div{position:relative;width:30px;height:30px}.cw input{width:30px;height:30px;padding:0;text-align:center;text-transform:uppercase;border-radius:3px;box-sizing:border-box}
+.cw{display:grid;gap:2px;width:max-content}.cw div{position:relative;width:30px;height:30px}.cw input{width:30px;height:30px;padding:0;text-align:center;text-transform:uppercase;border-radius:4px;box-sizing:border-box;font-weight:800}
 .cw small{position:absolute;left:2px;top:0;font-size:9px;line-height:1.2;color:var(--mut);pointer-events:none;z-index:1}
 .cw input.ok{border-color:var(--good);color:var(--good)}.cw input.no{border-color:var(--bad);color:var(--bad)}
 .board{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;max-width:460px}
-.board button,.rack button{padding:0;aspect-ratio:1;font-weight:600;border-radius:4px;line-height:1}
+.board button,.rack button{padding:0;aspect-ratio:1;font-weight:800;border-radius:6px;line-height:1}
 .board button.new{background:var(--hl)}.board button.mid{border:2px solid var(--accent)}
 .rack{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}.rack button{width:40px;position:relative}.rack sub{font-size:9px}
-.score{display:flex;gap:24px;font-family:"Space Grotesk",system-ui,sans-serif;font-size:20px;font-variant-numeric:tabular-nums}
-@media(max-width:720px){.wrap{grid-template-columns:minmax(0,1fr)}.list{max-height:200px}.cw div,.cw input{width:25px;height:25px}}
+.score{display:flex;gap:24px;font-family:"Fredoka",system-ui,sans-serif;font-size:22px;font-variant-numeric:tabular-nums}
+@media(max-width:720px){
+  .home-grid{grid-template-columns:1fr}
+  .wrap{grid-template-columns:minmax(0,1fr)}.list{max-height:200px}.cw div,.cw input{width:25px;height:25px}
+}
 </style>
 <main>
 <h1>Kamus Fizik Interaktif</h1>
-<div class="mut">Fizik SPM Tingkatan 4 dan 5 · draf pertama</div>
+<div class="mut">Fizik SPM Tingkatan 4 dan 5 · Unit Fizik MRSM Gerik</div>
 <div class="row" id="tabs"></div>
-<div id="browse" class="wrap">
+<div class="row"><button type="button" id="theme-toggle" aria-label="Tukar tema">🌙 Mod Gelap</button></div>
+<div id="home">
+  <div class="home-grid">
+    <button type="button" class="home-card kamus" id="go-kamus">
+      <span class="icon">📖</span>
+      <span class="title">Kamus</span>
+      <span class="desc">Cari istilah, definisi, audio & simulasi 3D Fizik SPM.</span>
+    </button>
+    <button type="button" class="home-card penerangan" id="go-penerangan">
+      <span class="icon">🔬</span>
+      <span class="title">Penerangan dan aplikasi</span>
+      <span class="desc">Soalan struktur, penerangan konsep & aplikasi harian.</span>
+    </button>
+    <button type="button" class="home-card gamifikasi" id="go-gamifikasi">
+      <span class="icon">🎮</span>
+      <span class="title">Gamifikasi</span>
+      <span class="desc">Teka silang kata, kuiz gambar & cabaran Scrabble.</span>
+    </button>
+  </div>
+</div>
+<div id="browse" class="wrap" hidden>
   <aside><input id="q" type="search" placeholder="Cari istilah atau soalan" aria-label="Cari"><select id="topic" aria-label="Topik"></select><div id="list" class="list"></div></aside>
   <div class="sheet"><div id="head"></div><div class="stage" id="stage"></div><div class="row"><button id="pause">Jeda simulasi</button><button id="reset">Set semula paparan</button><span class="mut">Seret untuk putar</span></div><div id="body"></div></div>
 </div>
@@ -387,10 +441,14 @@ function show(x){stop();cur[tab]=x;const h=$('head'),b=$('body');h.replaceChildr
 $('q').oninput=list;$('topic').onchange=list;
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Sambung simulasi':'Jeda simulasi'};
 $('reset').onclick=()=>{yaw=.12;pitch=.08};
-function setTab(t){stop();tab=t;[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('browse').hidden=t==='kuiz';$('quiz').hidden=t!=='kuiz';
+function setTab(t){stop();tab=t;[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('home').hidden=t!=='home';$('browse').hidden=(t==='home'||t==='kuiz');$('quiz').hidden=t!=='kuiz';
   try{history.replaceState(null,'','#'+t)}catch(e){}
+  if(t==='home')return;
   if(t==='kuiz')game(curGame);else{$('q').value='';fillTopics();show(cur[t])}}
-[['kamus','Kamus'],['terang','Penerangan'],['kuiz','Kuiz Pop']].forEach(([k,n])=>{const b=btn(n,()=>setTab(k));b.dataset.t=k;$('tabs').append(b)});
+[['home','🏠 Laman Utama'],['kamus','Kamus'],['terang','Penerangan dan aplikasi'],['kuiz','Gamifikasi']].forEach(([k,n])=>{const b=btn(n,()=>setTab(k));b.dataset.t=k;$('tabs').append(b)});
+$('go-kamus').onclick=()=>setTab('kamus');
+$('go-penerangan').onclick=()=>setTab('terang');
+$('go-gamifikasi').onclick=()=>setTab('kuiz');
 
 /* ---------- quiz ---------- */
 const GAMES=[['silang','1. Silang kata'],['gambar','2. Teka gambar 3D'],['ai','3. Lawan AI (Scrabble Fizik)']];let curGame='silang';
@@ -472,8 +530,24 @@ function scrabble(h){sc=sc||newMatch('sederhana');const m=sc;
   const log=el('div');log.setAttribute('aria-live','polite');m.log.slice(0,6).forEach(t=>log.append(el('p',t)));
   h.append(el('h2','Lawan AI: Scrabble Fizik'),el('p','Pilih jubin, ketik petak, kemudian Hantar. Pemain pertama mencapai 100 markah menang. Hanya perkataan daripada istilah kamus diterima.','mut'),score,board,rack,row,el('p',m.busy?'AI sedang berfikir…':'','mut'),log)}
 
+(function(){
+  const btnTheme = $('theme-toggle');
+  const root = document.documentElement;
+  const applyTheme = t => {
+    root.setAttribute('data-theme', t);
+    btnTheme.textContent = t === 'dark' ? '☀️ Mod Cerah' : '🌙 Mod Gelap';
+    try { localStorage.setItem('theme', t); } catch(e) {}
+  };
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch(e) {}
+  if (saved !== 'light' && saved !== 'dark') {
+    saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  applyTheme(saved);
+  btnTheme.onclick = () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+})();
 initGL();
-setTab(['kamus','terang','kuiz'].includes(location.hash.slice(1))?location.hash.slice(1):'kamus');
+setTab(['home','kamus','terang','kuiz'].includes(location.hash.slice(1))?location.hash.slice(1):'home');
 </script>
 
 </body></html>
